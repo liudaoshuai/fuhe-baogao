@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>复合报告 · 信息填写</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box;}
+body { background:#0c1a2e; color:#f2ead8; font-family:"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.8; padding:28px 20px 48px;}
+.wrap { max-width:520px; margin:0 auto;}
+.lamp { text-align:center; font-size:34px; color:#c9a86a; margin-bottom:6px;}
+h1 { font-family:"Songti SC","STSong","SimSun",serif; font-size:26px; text-align:center; letter-spacing:4px; color:#f5eeda; font-weight:600;}
+.sub { text-align:center; color:#cbbd97; font-size:14px; margin:10px 0 4px;}
+.warm { text-align:center; color:#8fa3bd; font-size:13px; margin-bottom:26px;}
+.card { border:1px solid rgba(201,168,106,.45); border-radius:14px; padding:20px 18px; margin-bottom:18px; background:rgba(255,255,255,.03);}
+.card h2 { font-family:"Songti SC","STSong",serif; font-size:17px; color:#e8cf9a; letter-spacing:2px; margin-bottom:12px;}
+label { display:block; font-size:13px; color:#aebdd2; margin:12px 0 5px;}
+input[type=text], input[type=date], input[type=time], select, textarea {
+width:100%; background:#0a1524; border:1px solid rgba(201,168,106,.35); border-radius:9px;
+color:#f2ead8; padding:11px 12px; font-size:16px; outline:none;}
+textarea { min-height:64px; resize:vertical;}
+.row { display:flex; gap:10px;}.row > div { flex:1;}
+.check { display:flex; align-items:center; gap:7px; font-size:13px; color:#8fa3bd; margin-top:8px;}
+.check input { width:17px; height:17px; accent-color:#c9a86a;}
+button { width:100%; background:linear-gradient(180deg,#d9ba7d,#b8934f); color:#231806; border:none; border-radius:11px;
+padding:15px; font-size:17px; font-weight:700; letter-spacing:3px; margin-top:8px; cursor:pointer;}
+.note { font-size:12px; color:#7186a0; text-align:center; margin-top:14px; line-height:1.7;}
+#result { display:none; margin-top:22px;}
+#summary { white-space:pre-wrap; background:#0a1524; border:1px solid rgba(201,168,106,.5); border-radius:10px; padding:14px; font-size:14px; line-height:1.9;}
+.copybtn { background:none; border:1px solid #c9a86a; color:#e8cf9a; font-size:15px; font-weight:400; letter-spacing:2px; margin-top:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="lamp">✦</div>
+<h1>你们的故事，还没有写完</h1>
+<p class="sub">复合报告 · 免费测试</p>
+<p class="warm">花 3 分钟，填下你们两个人的生辰。<br>守灯人替你看看，这段缘分走到了哪一步。</p>
+
+<form id="f">
+<div class="card">
+<h2>先说说你</h2>
+<label>怎么称呼你（昵称就行）</label>
+<input type="text" id="nick" placeholder="例：小雨">
+<div class="row">
+<div><label>你的出生日期</label><input type="date" id="myDate" required></div>
+<div><label>出生时间</label><input type="time" id="myTime"></div>
+</div>
+<label class="check"><input type="checkbox" id="myUnknown"> 出生时间记不清了</label>
+</div>
+
+<div class="card">
+<h2>再说说 TA</h2>
+<div class="row">
+<div><label>TA 的出生日期</label><input type="date" id="taDate" required></div>
+<div><label>出生时间</label><input type="time" id="taTime"></div>
+</div>
+<label class="check"><input type="checkbox" id="taUnknown"> TA 的出生时间记不清了</label>
+</div>
+
+<div class="card">
+<h2>你们的事</h2>
+<label>你们是怎么认识的</label>
+<select id="meet">
+<option>同学</option><option>同事</option><option>朋友介绍</option>
+<option>网上认识</option><option>其他</option>
+</select>
+<label>在一起多久</label>
+<select id="together">
+<option>半年以内</option><option>半年到一年</option>
+<option>一到三年</option><option>三年以上</option>
+</select>
+<label>分开多久了</label>
+<select id="apart">
+<option>一个月以内</option><option>一到三个月</option>
+<option>三到六个月</option><option>半年以上</option><option>还没正式分开</option>
+</select>
+<label>分手是谁先提的</label>
+<select id="who">
+<option>TA 先提的</option><option>我先提的</option><option>没人明说，慢慢就散了</option>
+</select>
+<label>如果只能问一个问题，你最想知道什么？（可不填）</label>
+<textarea id="question" placeholder="例：TA 心里到底还有没有我？"></textarea>
+</div>
+
+<button type="submit">提 交</button>
+<p class="note">你填的信息只用于生成这一份报告，不会给任何其他人看。<br>报告为传统文化角度的娱乐参考，感情的走向，终究在人，不在盘。</p>
+</form>
+
+<div id="result">
+<div class="card">
+<h2>填好了</h2>
+<div id="summary"></div>
+<button class="copybtn" id="copyBtn" type="button">复制这段信息</button>
+<p class="note">点上面按钮复制，然后粘贴发给邀请你测试的人。<br>报告做好后会发回给你。灯一直亮着，不着急。</p>
+</div>
+</div>
+</div>
+
+<script>
+function fmt(dateVal, timeVal, unknown) {
+if (!dateVal) return "（未填）";
+return dateVal + (unknown ||!timeVal? "（时辰不确定）": " " + timeVal);
+}
+document.getElementById('f').addEventListener('submit', function(e) {
+e.preventDefault();
+var lines = [
+"",
+"称呼：" + (document.getElementById('nick').value || "（未填）"),
+"我的出生：" + fmt(document.getElementById('myDate').value, document.getElementById('myTime').value, document.getElementById('myUnknown').checked),
+"TA的出生：" + fmt(document.getElementById('taDate').value, document.getElementById('taTime').value, document.getElementById('taUnknown').checked),
+"怎么认识的：" + document.getElementById('meet').value,
+"在一起：" + document.getElementById('together').value,
+"分开：" + document.getElementById('apart').value,
+"分手谁先提：" + document.getElementById('who').value,
+"最想问的：" + (document.getElementById('question').value || "（未填）")
+];
+document.getElementById('summary').textContent = lines.join("\n");
+document.getElementById('result').style.display = 'block';
+document.getElementById('result').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('copyBtn').addEventListener('click', function() {
+var t = document.getElementById('summary').textContent;
+if (navigator.clipboard) { navigator.clipboard.writeText(t); this.textContent = "已复制，去粘贴发送吧";}
+});
+</script>
+</body>
+</html>
