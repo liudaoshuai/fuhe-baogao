@@ -24,9 +24,12 @@ textarea { min-height:64px; resize:vertical;}
 .check input { width:17px; height:17px; accent-color:#c9a86a;}
 button { width:100%; background:linear-gradient(180deg,#d9ba7d,#b8934f); color:#231806; border:none; border-radius:11px;
 padding:15px; font-size:17px; font-weight:700; letter-spacing:3px; margin-top:8px; cursor:pointer;}
+button:disabled { opacity:.55;}
 .note { font-size:12px; color:#7186a0; text-align:center; margin-top:14px; line-height:1.7;}
-#result { display:none; margin-top:22px;}
-#summary { white-space:pre-wrap; background:#0a1524; border:1px solid rgba(201,168,106,.5); border-radius:10px; padding:14px; font-size:14px; line-height:1.9;}
+#result { display:none; margin-top:22px; text-align:center;}
+#result.big { font-family:"Songti SC","STSong",serif; font-size:20px; color:#e8cf9a; letter-spacing:2px; margin-bottom:8px;}
+#fallback { display:none; margin-top:22px;}
+#summary { white-space:pre-wrap; background:#0a1524; border:1px solid rgba(201,168,106,.5); border-radius:10px; padding:14px; font-size:14px; line-height:1.9; text-align:left;}
 .copybtn { background:none; border:1px solid #c9a86a; color:#e8cf9a; font-size:15px; font-weight:400; letter-spacing:2px; margin-top:12px;}
 </style>
 </head>
@@ -37,62 +40,70 @@ padding:15px; font-size:17px; font-weight:700; letter-spacing:3px; margin-top:8p
 <p class="sub">复合报告 · 免费测试</p>
 <p class="warm">花 3 分钟，填下你们两个人的生辰。<br>守灯人替你看看，这段缘分走到了哪一步。</p>
 
-<form id="f">
+<form id="f" action="https://formspree.io/f/xjyrvqev" method="POST">
+<input type="hidden" name="_subject" value="新的复合报告测试申请">
 <div class="card">
 <h2>先说说你</h2>
 <label>怎么称呼你（昵称就行）</label>
-<input type="text" id="nick" placeholder="例：小雨">
+<input type="text" id="nick" name="称呼" placeholder="例：小雨">
 <div class="row">
-<div><label>你的出生日期</label><input type="date" id="myDate" required></div>
-<div><label>出生时间</label><input type="time" id="myTime"></div>
+<div><label>你的出生日期</label><input type="date" id="myDate" name="我的出生日期" required></div>
+<div><label>出生时间</label><input type="time" id="myTime" name="我的出生时间"></div>
 </div>
-<label class="check"><input type="checkbox" id="myUnknown"> 出生时间记不清了</label>
+<label class="check"><input type="checkbox" id="myUnknown" name="我的时辰不确定" value="是"> 出生时间记不清了</label>
 </div>
 
 <div class="card">
 <h2>再说说 TA</h2>
 <div class="row">
-<div><label>TA 的出生日期</label><input type="date" id="taDate" required></div>
-<div><label>出生时间</label><input type="time" id="taTime"></div>
+<div><label>TA 的出生日期</label><input type="date" id="taDate" name="TA的出生日期" required></div>
+<div><label>出生时间</label><input type="time" id="taTime" name="TA的出生时间"></div>
 </div>
-<label class="check"><input type="checkbox" id="taUnknown"> TA 的出生时间记不清了</label>
+<label class="check"><input type="checkbox" id="taUnknown" name="TA的时辰不确定" value="是"> TA 的出生时间记不清了</label>
 </div>
 
 <div class="card">
 <h2>你们的事</h2>
 <label>你们是怎么认识的</label>
-<select id="meet">
+<select id="meet" name="怎么认识的">
 <option>同学</option><option>同事</option><option>朋友介绍</option>
 <option>网上认识</option><option>其他</option>
 </select>
 <label>在一起多久</label>
-<select id="together">
+<select id="together" name="在一起多久">
 <option>半年以内</option><option>半年到一年</option>
 <option>一到三年</option><option>三年以上</option>
 </select>
 <label>分开多久了</label>
-<select id="apart">
+<select id="apart" name="分开多久">
 <option>一个月以内</option><option>一到三个月</option>
 <option>三到六个月</option><option>半年以上</option><option>还没正式分开</option>
 </select>
 <label>分手是谁先提的</label>
-<select id="who">
+<select id="who" name="分手谁先提">
 <option>TA 先提的</option><option>我先提的</option><option>没人明说，慢慢就散了</option>
 </select>
 <label>如果只能问一个问题，你最想知道什么？（可不填）</label>
-<textarea id="question" placeholder="例：TA 心里到底还有没有我？"></textarea>
+<textarea id="question" name="最想问的" placeholder="例：TA 心里到底还有没有我？"></textarea>
 </div>
 
-<button type="submit">提 交</button>
+<button type="submit" id="submitBtn">提 交</button>
 <p class="note">你填的信息只用于生成这一份报告，不会给任何其他人看。<br>报告为传统文化角度的娱乐参考，感情的走向，终究在人，不在盘。</p>
 </form>
 
 <div id="result">
 <div class="card">
-<h2>填好了</h2>
+<p class="big">收到了，灯已经点上了</p>
+<p style="color:#aebdd2;font-size:14px;">你的信息已经送到守灯人这里。<br>报告做好后会发回给你，不用再做任何事。<br>这段时间，先照顾好你自己。</p>
+</div>
+</div>
+
+<div id="fallback">
+<div class="card">
+<h2>网络有点慢，换个方式也行</h2>
 <div id="summary"></div>
 <button class="copybtn" id="copyBtn" type="button">复制这段信息</button>
-<p class="note">点上面按钮复制，然后粘贴发给邀请你测试的人。<br>报告做好后会发回给你。灯一直亮着，不着急。</p>
+<p class="note">点上面按钮复制，然后粘贴发给邀请你测试的人，效果一样。</p>
 </div>
 </div>
 </div>
@@ -102,9 +113,8 @@ function fmt(dateVal, timeVal, unknown) {
 if (!dateVal) return "（未填）";
 return dateVal + (unknown ||!timeVal? "（时辰不确定）": " " + timeVal);
 }
-document.getElementById('f').addEventListener('submit', function(e) {
-e.preventDefault();
-var lines = [
+function buildSummary() {
+return [
 "",
 "称呼：" + (document.getElementById('nick').value || "（未填）"),
 "我的出生：" + fmt(document.getElementById('myDate').value, document.getElementById('myTime').value, document.getElementById('myUnknown').checked),
@@ -114,10 +124,27 @@ var lines = [
 "分开：" + document.getElementById('apart').value,
 "分手谁先提：" + document.getElementById('who').value,
 "最想问的：" + (document.getElementById('question').value || "（未填）")
-];
-document.getElementById('summary').textContent = lines.join("\n");
+].join("\n");
+}
+document.getElementById('f').addEventListener('submit', function(e) {
+e.preventDefault();
+var btn = document.getElementById('submitBtn');
+btn.disabled = true; btn.textContent = "正在送出……";
+var data = new FormData(this);
+fetch(this.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json'}})
+.then(function(r) {
+if (r.ok) {
+document.getElementById('f').style.display = 'none';
 document.getElementById('result').style.display = 'block';
 document.getElementById('result').scrollIntoView({behavior:'smooth'});
+} else { throw new Error('bad');}
+})
+.catch(function() {
+btn.disabled = false; btn.textContent = "提 交";
+document.getElementById('summary').textContent = buildSummary();
+document.getElementById('fallback').style.display = 'block';
+document.getElementById('fallback').scrollIntoView({behavior:'smooth'});
+});
 });
 document.getElementById('copyBtn').addEventListener('click', function() {
 var t = document.getElementById('summary').textContent;
